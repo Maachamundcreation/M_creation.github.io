@@ -898,3 +898,31 @@
 .sp-sizes { flex-wrap: nowrap !important; gap: 5px; }
 .size-chip { flex: 1 1 0; min-width: 0 !important; max-width: 52px; padding: 0 !important; }
 @media (max-width: 420px) { .sp-sizeRow .sp-label { display: none; } .sp-sizeRow { gap: 10px; } }
+
+
+/* ===== SCROLL-PROOF: URL bar chhupe/dekhay to pan layout na hale ===== */
+.rack-hero {
+  --slot-w: 220px;
+  height: calc(100vh - var(--top-h));
+  height: calc(100svh - var(--top-h));      /* svh = stable, scroll karta badlay nahi */
+  min-height: 560px;
+}
+.rack-hero .hangers-track {
+  padding-left: calc(50% - var(--slot-w) / 2) !important;
+  padding-right: calc(50% - var(--slot-w) / 2) !important;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+}
+.rack-hero .hanger-slot {
+  flex: 0 0 var(--slot-w) !important;
+  margin-right: calc(var(--slot-w) * -0.36) !important;
+}
+.rack-hero .hanger-slot:last-child { margin-right: 0 !important; }
+.rack-hero .garment-wrap img { object-position: top center; }
+
+/* aakhi website: side-scroll, text-zoom ane image overflow ni bhulo na aave */
+html, body { max-width: 100%; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+img, video, svg { max-width: 100%; }
+main#appRoot { min-width: 0; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
