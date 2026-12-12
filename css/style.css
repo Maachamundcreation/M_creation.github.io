@@ -823,7 +823,7 @@
   .size-chip { height: 30px; min-width: 36px; }
   .sp-info { margin: 6px 0 8px; }
   .btn-bag, .btn-buy { height: 42px; font-size: 13.5px; }
-  .sp-trust { display: none; }
+  .sp-trust { margin-top: 6px; font-size: 10px; }
   .sp-off { padding: 4px 8px; }
   .sp-off b { font-size: 14px; }
 }
@@ -833,17 +833,68 @@
   .sp-grab { display: none; }
   .sp-sizeRow .sp-label { display: none; }
   .sp-deal { display: none; }
+  .sp-trust { display: none; }
   .sp-info { margin: 5px 0 6px; }
   .size-chip { height: 28px; }
   .btn-bag, .btn-buy { height: 40px; }
   .sp-save { font-size: 10px; padding: 2px 6px; }
 }
 /* tablet/PC ma height ocho hoy to pan card aakhu rahe */
-@media (min-width: 768px) and (max-height: 820px) {
-  .sp-trust { display: none; }
-}
+
 /* bahu nani width (320px) */
 @media (max-width: 340px) {
   .size-chip { min-width: 32px; padding: 0 5px; }
   .sp-price { font-size: 20px; }
 }
+
+
+/* ===== GLASS BUY CARD on wooden floor ===== */
+.rack-stage { padding-bottom: 0 !important; }
+.rack-stage::after { display: none !important; }
+.rack-hero .hangers-track { padding-bottom: 8px; }
+
+.rack-hero #spotlightContainer {
+  margin-top: 0 !important;
+  padding: 22px 12px 12px;
+  background:
+    linear-gradient(180deg, #F6F1E8 0 6px, #CFC2AE 6px 8px, rgba(40,20,5,0.28) 8px 14px, rgba(40,20,5,0) 34px),
+    repeating-linear-gradient(90deg, rgba(60,35,15,0.14) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #C9A57A 0%, #A47C52 100%);
+}
+@media (min-width: 768px) { .rack-hero #spotlightContainer { padding: 26px 16px 16px; } }
+
+.spot-card {
+  background: rgba(255, 255, 255, 0.52);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 22px !important;
+  box-shadow: 0 14px 34px rgba(40, 20, 5, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  margin: 0 auto !important;
+  max-width: 760px;
+  padding: 12px 14px 12px;
+}
+.sp-grab { display: none; }
+.sp-title h3, .sp-price { text-shadow: 0 1px 0 rgba(255,255,255,0.5); }
+.size-chip { background: rgba(255,255,255,0.72); }
+.btn-bag { background: rgba(255,255,255,0.78); }
+.sp-stock, .sp-trust, .sp-fabric { color: #3C3530; }
+.sp-trust { color: #4B433C; }
+.sp-save { background: rgba(230,245,238,0.9); }
+.sp-deal { background: rgba(251,239,242,0.92); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .spot-card { background: rgba(255,255,255,0.9); }
+}
+
+/* tall screens: thodi vadhare jagya, fabric line pan dekhay */
+@media (min-height: 860px) {
+  .sp-fabric { display: block; }
+  .spot-card { padding: 14px 16px 14px; }
+  .btn-bag, .btn-buy { height: 48px; }
+}
+
+/* size chips hamesha ek line ma */
+.sp-sizes { flex-wrap: nowrap !important; gap: 5px; }
+.size-chip { flex: 1 1 0; min-width: 0 !important; max-width: 52px; padding: 0 !important; }
+@media (max-width: 420px) { .sp-sizeRow .sp-label { display: none; } .sp-sizeRow { gap: 10px; } }
