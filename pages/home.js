@@ -220,6 +220,7 @@
           if (t !== lastT) {
             lastT = t; lastKey = "";
             rackRevealWhenReady(t);
+            rackFitHero();
             const a = document.getElementById(`rack-slot-${state.activeRackIndex}`);
             if (a && state.activeRackIndex > 0) t.scrollLeft = a.offsetLeft - t.offsetLeft - (t.clientWidth - a.offsetWidth) / 2;
           }
@@ -243,3 +244,14 @@
       Promise.all(wait).then(go);
       setTimeout(go, 2500); // internet dhimu hoy to pan atkay nahi
     }
+
+
+    /* hero ni height = screen minus upar no banner/header (game te device ma exact) */
+    function rackFitHero() {
+      const h = document.querySelector(".rack-hero");
+      if (!h) return;
+      const top = h.getBoundingClientRect().top + (window.scrollY || 0);
+      h.style.setProperty("--top-h", Math.max(0, Math.round(top)) + "px");
+    }
+    window.addEventListener("resize", rackFitHero);
+    window.addEventListener("orientationchange", () => setTimeout(rackFitHero, 250));
