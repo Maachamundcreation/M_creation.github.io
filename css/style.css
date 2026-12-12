@@ -926,3 +926,64 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: 
 img, video, svg { max-width: 100%; }
 main#appRoot { min-width: 0; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ===== CART DRAWER (royal garba design) ===== */
+#cartOverlay{background:rgba(35,12,10,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);justify-content:flex-end;align-items:stretch}
+#cartOverlay.open{animation:chFade .25s ease}
+#cartSheet{width:min(440px,94vw);max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0;padding:0;display:flex;flex-direction:column;position:relative;overflow:hidden;background:radial-gradient(circle at 70% 20%,#fff8ec,#fbeedb 70%);box-shadow:-14px 0 40px rgba(0,0,0,.3);font-family:'Cormorant Garamond',serif;color:#2a1410}
+#cartOverlay.open #cartSheet{animation:chIn .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes chIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes chFade{from{opacity:0}to{opacity:1}}
+.ch-corner{position:absolute;top:0;left:0;width:34%;max-width:150px;pointer-events:none;z-index:1}
+.ch-close{position:absolute;top:12px;right:12px;z-index:3;width:42px;height:42px;border-radius:50%;background:#a3122b;box-shadow:0 3px 10px rgba(110,15,35,.4);display:grid;place-items:center}
+.ch-head{text-align:center;padding:14px 56px 4px;position:relative;z-index:2;flex:none}
+.ch-logo{font-weight:700;color:#6e0f22;line-height:.95;letter-spacing:-.01em;white-space:nowrap}
+.ch-sub{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:4px}
+.ch-sub i{flex:1;height:1.5px;background:#a3182c}
+.ch-sub span{font-size:16px;font-weight:600;letter-spacing:.45em;text-transform:uppercase;color:#6e0f22;padding-left:.45em}
+.ch-title{margin-top:12px;font-size:12px;font-weight:700;letter-spacing:.32em;color:#2a1410}
+.ch-div{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px auto 0;width:60%}
+.ch-div i{flex:1;height:1px;background:#d6a85a}.ch-div b{width:7px;height:7px;background:#d6a85a;transform:rotate(45deg)}
+.ch-list{flex:1;min-height:0;overflow-y:auto;padding:10px 14px 4px;display:flex;flex-direction:column;gap:10px;position:relative;z-index:2}
+.ch-item{display:flex;gap:12px;padding:9px;border:1px solid #eed9bb;border-radius:18px;background:rgba(255,248,236,.7);position:relative}
+.ch-item img{width:80px;height:92px;object-fit:cover;border-radius:12px;flex:none;background:#f3e3cc}
+.ch-info{flex:1;padding-right:38px}
+.ch-name{font-size:18px;font-weight:600;line-height:1.15}
+.ch-size{font-size:13px;color:#8b7a6a;margin-top:3px}
+.ch-price{font-size:20px;font-weight:700;color:#7a1020;margin-top:1px}
+.ch-qty{display:inline-flex;align-items:center;margin-top:4px;background:#f6e3c3;border-radius:99px;overflow:hidden;border:1px solid #efd5ab}
+.ch-qty button{width:38px;height:28px;font-size:20px;font-weight:600;color:#2a1410;background:#f2d9b0}
+.ch-qty span{width:40px;text-align:center;font-weight:600;font-size:17px}
+.ch-del{position:absolute;top:9px;right:9px;width:36px;height:36px;border-radius:50%;background:#f6dcc0;color:#7a1020;display:grid;place-items:center}
+.ch-empty{text-align:center;padding:30px 10px;font-size:18px}.ch-empty p{margin-bottom:14px}
+.ch-foot{padding:6px 14px 8px;position:relative;z-index:2;flex:none}
+.ch-sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #e6c995;padding-top:8px;margin-bottom:8px}
+.ch-sum span{font-size:24px;font-weight:600}.ch-sum strong{font-size:28px;color:#6e0f22}
+.ch-offer{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid #e4b86f;border-radius:16px;background:linear-gradient(90deg,#f8e2bd,#f4d6a6);margin-bottom:10px}
+.ch-o1{font-size:16px;font-weight:700}.ch-o2{font-size:13px;color:#7b5a3a}
+.ch-track{height:7px;border-radius:9px;background:#ecc98f;margin-top:6px;overflow:hidden}
+.ch-track div{height:100%;background:#a3182c;border-radius:9px;transition:width .4s}
+.ch-btn{width:100%;height:48px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:10px;font:600 20px 'Cormorant Garamond',serif;margin-top:8px}
+.ch-view{border:1.5px solid #6e0f22;color:#6e0f22;background:#fffaf1}
+.ch-go{background:#6b0b1d;color:#fff;box-shadow:0 6px 14px rgba(107,11,29,.3)}
+.ch-scene{flex:none;position:relative;z-index:1;line-height:0;margin-top:-4px}
+.ch-dance{width:100%;height:auto;max-height:190px;display:block}
+.ch-dance .bob{animation:chBob .45s ease-in-out infinite alternate}.ch-dance .bob.g{animation-delay:-.22s}
+.ch-dance .lg{animation:chStep .9s ease-in-out infinite}.ch-dance .lg.r{animation-delay:-.45s}
+.ch-dance .fB{animation:chFB .9s ease-in-out infinite}.ch-dance .fG{animation:chFG .9s ease-in-out infinite}
+.ch-dance .bB{animation:chBB .9s ease-in-out infinite}.ch-dance .bG{animation:chBG .9s ease-in-out infinite}
+.ch-dance .sk{transform-origin:0 98px;animation:chSk .9s ease-in-out infinite}
+.ch-dance .bd{transform-origin:0 130px;animation:chSk .9s ease-in-out infinite reverse}
+.ch-dance .dp{transform-origin:0 44px;animation:chDp 1.2s ease-in-out infinite alternate}
+.ch-dance .sp{animation:chSp .9s ease-out infinite}
+@keyframes chBob{to{transform:translateY(-4px)}}
+@keyframes chStep{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes chFB{0%,100%{transform:rotate(-58deg)}40%{transform:rotate(-96deg)}}
+@keyframes chFG{0%,100%{transform:rotate(58deg)}40%{transform:rotate(96deg)}}
+@keyframes chBB{0%,100%{transform:rotate(112deg)}40%{transform:rotate(72deg)}}
+@keyframes chBG{0%,100%{transform:rotate(-112deg)}40%{transform:rotate(-72deg)}}
+@keyframes chSk{0%,100%{transform:scaleX(.86) skewX(-3deg)}50%{transform:scaleX(1.14) skewX(3deg)}}
+@keyframes chDp{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+@keyframes chSp{0%,30%{transform:scale(0);opacity:0}40%{transform:scale(1.25);opacity:1}60%,100%{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ch-dance *{animation:none!important}}
+@media (max-height:640px){.ch-scene{display:none}}
