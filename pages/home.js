@@ -213,7 +213,7 @@
     }
 
     (function rackLoop() {
-      let lastT = null, lastKey = "";
+      let lastT = null, lastKey = "", lastDims = "";
       function tick() {
         const t = document.querySelector(".hangers-track");
         if (t) {
@@ -224,6 +224,8 @@
             const a = document.getElementById(`rack-slot-${state.activeRackIndex}`);
             if (a && state.activeRackIndex > 0) t.scrollLeft = a.offsetLeft - t.offsetLeft - (t.clientWidth - a.offsetWidth) / 2;
           }
+          const dims = t.clientWidth + "x" + t.clientHeight;
+          if (dims !== lastDims) { lastDims = dims; rackFitHero(); }
           const key = t.scrollLeft + "|" + t.clientWidth + "|" + t.children.length;
           if (key !== lastKey) { lastKey = key; updateRackRotation(t); }
         }
@@ -252,6 +254,19 @@
       if (!h) return;
       const top = h.getBoundingClientRect().top + (window.scrollY || 0);
       h.style.setProperty("--top-h", Math.max(0, Math.round(top)) + "px");
+      const t = h.querySelector(".hangers-track");
+      if (!t) return;
+      // kapda ni width = available height pramane, jethi kurti hamesha poori jagya bhare (upar-neeche khali na rahe)
+      const availH = t.clientHeight - 12;
+      let w = Math.round(availH * 0.7);
+      w = Math.max(190, Math.min(w, 380, Math.round(t.clientWidth * 0.8)));
+      const old = parseInt(h.style.getPropertyValue("--slot-w")) || 0;
+      if (Math.abs(old - w) >= 2) {
+        h.style.setProperty("--slot-w", w + "px");
+        const a = document.getElementById(`rack-slot-${state.activeRackIndex}`);
+        if (a) t.scrollLeft = a.offsetLeft - t.offsetLeft - (t.clientWidth - a.offsetWidth) / 2;
+      }
     }
-    window.addEventListener("resize", rackFitHero);
+    let __rackW = window.innerWidth;
+    window.addEventListener("resize", () => { if (window.innerWidth !== __rackW) { __rackW = window.innerWidth; rackFitHero(); } });
     window.addEventListener("orientationchange", () => setTimeout(rackFitHero, 250));
