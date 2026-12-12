@@ -996,3 +996,4 @@ body.ch-lock{position:fixed;left:0;right:0;width:100%}
 }
 .rack-hero::before { display: none; }            /* junu suraj-kirno layer band */
 .rack-stage::after { display: none; }            /* junu banavtu lakdi floor band, image ma j floor che */
+.rack-hero #spotlightContainer { background: none !important; }   /* junu lakdi nu panel kadhyu, image niche sudhi dekhase */
