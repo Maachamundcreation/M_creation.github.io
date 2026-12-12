@@ -58,8 +58,6 @@
       const p = PRODUCTS.find(x => x.id === productId);
       if (!p) return;
       addToCart(productId, rackSelectedSize(p));
-      closeCartDrawer();
-      navigate("checkout");
     }
 
     function buildSpotlightHTML(p, idx, noAnim) {
